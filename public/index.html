@@ -151,6 +151,8 @@
       font-size: 14px;
       transition: all 0.3s ease;
       box-shadow: 0 4px 14px rgba(21, 124, 241, 0.2);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .btn-header-cta:hover {
@@ -161,6 +163,25 @@
 
     @media (max-width: 992px) {
       nav { display: none; }
+    }
+
+    @media (max-width: 576px) {
+      .brand-name {
+        font-size: 16px;
+      }
+      .brand-logo-img {
+        height: 32px;
+      }
+      .brand {
+        gap: 8px;
+      }
+      .btn-header-cta {
+        padding: 8px 16px;
+        font-size: 12px;
+      }
+      header {
+        height: 64px;
+      }
     }
 
     /* Sections Common */
@@ -311,10 +332,10 @@
       border: 2px solid white;
       background: #cbd5e1;
       margin-left: -10px;
+      object-fit: cover;
+      display: block;
     }
-    .user-avatar:first-child { margin-left: 0; background: #cbd5e1; }
-    .user-avatar:nth-child(2) { background: #94a3b8; }
-    .user-avatar:nth-child(3) { background: #64748b; }
+    .user-avatar:first-child { margin-left: 0; }
 
     .hero-users-text {
       font-size: 13px;
@@ -1467,7 +1488,7 @@
           <svg style="width:14px;height:14px;fill:currentColor;margin-right:2px;" viewBox="0 0 20 20">
             <path fill-rule="evenodd" d="M6.267 3.455a.75.75 0 00-.708-.523H4.5a2 2 0 00-2 2v1.5a.75.75 0 00.523.708l3.185 1.062a.75.75 0 00.902-.304L8.5 6.267l-2.233-2.812zm2.024 10.742a.75.75 0 01-.26-.856L9.5 9.5a2 2 0 013.236-1.618l2.236 1.789a.75.75 0 01-.26.856l-6.19 4.952a.75.75 0 01-.26.856zM10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
           </svg>
-          CAM KẾT ĐẦU RA HSK 6
+          KHÓA HỌC GIAO TIẾP
         </div>
         <h1 class="hero-title">Làm chủ Tiếng Trung <span>giao tiếp tự nhiên</span> cùng HuaMei</h1>
         <p class="hero-desc">
@@ -1484,9 +1505,9 @@
         </div>
         <div class="hero-users">
           <div class="user-avatars">
-            <div class="user-avatar"></div>
-            <div class="user-avatar"></div>
-            <div class="user-avatar"></div>
+            <img class="user-avatar" src="https://res.cloudinary.com/dcwe56hrc/image/upload/v1780562432/650012575_894457600157495_2557489517800751546_n_akgki3.jpg" alt="Học viên 1">
+            <img class="user-avatar" src="https://res.cloudinary.com/dcwe56hrc/image/upload/v1780562753/658909666_122283753098027907_147399256039658739_n_d8meci.jpg" alt="Học viên 2">
+            <img class="user-avatar" src="https://res.cloudinary.com/dcwe56hrc/image/upload/v1780562757/469039896_122186381156163094_4057224992769317071_n_og6z7l.jpg" alt="Học viên 3">
           </div>
           <p class="hero-users-text">Được tin tưởng bởi <strong>15,000+</strong> học viên thành công</p>
         </div>
@@ -1516,7 +1537,6 @@
   <section class="path-section" id="lo-trinh">
     <div class="container">
       <div class="section-title-wrapper">
-        <span class="section-tag">Khóa học giao tiếp</span>
         <h2 class="section-title">Lộ trình làm chủ giao tiếp của bạn</h2>
         <p class="section-subtitle">Phương pháp học thực tế cùng giảng viên bản ngữ giúp bạn giao tiếp thành thạo từ chưa biết gì</p>
       </div>
@@ -1753,7 +1773,6 @@
   <section class="testimonial-section" id="cam-nhan">
     <div class="container">
       <div class="section-title-wrapper">
-        <span class="section-tag">Đánh giá</span>
         <h2 class="section-title">Cảm nhận từ học viên</h2>
         <p class="section-subtitle">Hơn 95% học viên hài lòng với chương trình đào tạo của chúng tôi</p>
       </div>
@@ -1844,11 +1863,11 @@
                 <div class="bottom-radio-group">
                   <label class="bottom-radio-option">
                     <input type="radio" name="bottomStudiedChinese" id="bottomStudiedNo" value="false" checked>
-                    <span>Chưa từng học</span>
+                    <span>Chưa từng</span>
                   </label>
                   <label class="bottom-radio-option">
                     <input type="radio" name="bottomStudiedChinese" id="bottomStudiedYes" value="true">
-                    <span>Đã từng học</span>
+                    <span>Đã từng</span>
                   </label>
                 </div>
               </div>
@@ -1867,12 +1886,12 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <h2 class="footer-brand-title">HuaMei <span>Chinese</span></h2>
+          <h2 class="footer-brand-title">Tiếng Trung <span>HuaMei</span></h2>
           <p class="footer-brand-desc">
             Chúng tôi luôn đồng hành cùng bạn trên con đường chinh phục tiếng Trung bằng các phương pháp đào tạo hiện đại, khoa học và thực tế nhất.
           </p>
           <div class="social-links">
-            <a class="social-icon" href="#" aria-label="Facebook">
+            <a class="social-icon" href="https://www.facebook.com/tiengtrunghuamei" aria-label="Facebook">
               <svg style="width:20px;height:20px;" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"></path>
               </svg>
@@ -1909,7 +1928,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
               </svg>
-              <span>Đường Cầu Giấy, Quận Cầu Giấy, Hà Nội</span>
+              <span>36 Lê Thị Hồng, P.Gò Vấp, TP.Hồ Chí Minh</span>
             </li>
             <li class="footer-contact-item">
               <svg style="width:18px;height:18px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1921,7 +1940,7 @@
               <svg style="width:18px;height:18px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
               </svg>
-              <span>support@huameichinese.edu.vn</span>
+              <span>huameizhongxin@gmail.com</span>
             </li>
           </ul>
         </div>
@@ -1929,7 +1948,6 @@
       
       <div class="footer-bottom">
         <p>&copy; 2026 Trung Tâm Tiếng Trung HuaMei. All rights reserved.</p>
-        <p>Thiết kế bởi Antigravity</p>
       </div>
     </div>
   </footer>
