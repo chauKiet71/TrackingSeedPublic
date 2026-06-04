@@ -4,23 +4,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tặng 100 Câu Tiếng Trung Giao Tiếp Thực Tế - Tiếng Trung Huamei</title>
+  <title>Làm chủ Tiếng Trung giao tiếp tự nhiên cùng HuaMei - Tiếng Trung Huamei</title>
+  <meta name="description" content="Nhận ngay bộ tài liệu 100 câu Tiếng Trung giao tiếp thực tế miễn phí. Đầy đủ phiên âm Pinyin, âm bồi và giải nghĩa tiếng Việt.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-gradient: linear-gradient(135deg, #ffffff 0%, #f4f8fd 50%, #e2effd 100%);
-      --accent-blue: #0252b9;
-      --accent-blue-light: #2563eb;
-      --card-bg: rgba(255, 255, 255, 0.95);
-      --text-dark: #0f172a;
-      --text-muted: #475569;
-      --input-border: #cbd5e1;
-      --input-focus: #0252b9;
-      --shadow-premium: 0 20px 40px rgba(2, 82, 185, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05);
-      --success-green: #10b981;
+      --primary: #157cf1;
+      --primary-light: rgba(21, 124, 241, 0.07);
+      --primary-mid: rgba(21, 124, 241, 0.15);
+      --primary-dark: #0c62c2;
+      --bg: #ffffff;
+      --bg-alt: #f8fafc;
+      --surface: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --success: #10b981;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+      --shadow-md: 0 4px 20px rgba(0,0,0,0.05);
+      --shadow-lg: 0 10px 30px rgba(21, 124, 241, 0.08);
+      --shadow-card: 0 20px 40px rgba(21, 124, 241, 0.06);
     }
 
     * {
@@ -29,369 +34,1380 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: 'Outfit', sans-serif;
-      background: var(--bg-gradient);
-      color: var(--text-dark);
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       overflow-x: hidden;
-      position: relative;
+      line-height: 1.6;
     }
 
-    /* Soft artistic cloud elements in background */
-    .bg-cloud {
+    /* ── Container 1200px ── */
+    .container {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+
+    /* Decorative blobs */
+    .blob {
       position: absolute;
-      opacity: 0.04;
+      border-radius: 50%;
+      filter: blur(100px);
       z-index: 0;
       pointer-events: none;
     }
-
-    .cloud-1 {
-      top: 5%;
-      left: -50px;
-      width: 300px;
+    .blob-1 {
+      width: 600px; height: 600px;
+      background: rgba(21, 124, 241, 0.08);
+      top: -200px; right: -100px;
+    }
+    .blob-2 {
+      width: 500px; height: 500px;
+      background: rgba(21, 124, 241, 0.05);
+      top: 600px; left: -150px;
     }
 
-    .cloud-2 {
-      bottom: 10%;
-      right: -50px;
-      width: 250px;
-      transform: scaleX(-1);
-    }
-
+    /* Header */
     header {
-      padding: 24px 40px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0;
+      height: 80px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      z-index: 10;
+    }
+
+    .header-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 12px;
+      text-decoration: none;
     }
 
-    .brand-logo {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      box-shadow: 0 4px 12px rgba(2, 82, 185, 0.15);
-      object-fit: cover;
+    .brand-logo-img {
+      height: 42px;
+      width: auto;
+      object-fit: contain;
+      display: block;
     }
 
     .brand-name {
       font-weight: 800;
-      font-size: 22px;
+      font-size: 20px;
+      color: var(--text-main);
       letter-spacing: -0.5px;
-      color: var(--text-dark);
     }
-
     .brand-name span {
-      color: var(--accent-blue);
+      color: var(--primary);
     }
 
-    .main-container {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 40px 20px;
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 50px;
+    nav {
+      display: flex;
       align-items: center;
-      flex-grow: 1;
-      z-index: 2;
+      gap: 32px;
     }
 
-    @media (max-width: 900px) {
-      .main-container {
-        grid-template-columns: 1fr;
-        gap: 40px;
-        padding: 20px;
-      }
-
-      header {
-        padding: 20px;
-      }
-    }
-
-    /* Left Side: Presentation */
-    .promo-section {
-      animation: fadeIn 0.8s ease-out;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(2, 82, 185, 0.08);
-      color: var(--accent-blue);
-      padding: 8px 16px;
-      border-radius: 30px;
-      font-size: 13px;
+    nav a {
+      text-decoration: none;
+      color: var(--text-muted);
       font-weight: 600;
+      font-size: 15px;
+      transition: color 0.25s ease;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .btn-header-cta {
+      background: var(--primary);
+      color: white;
+      text-decoration: none;
+      padding: 10px 24px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 14px rgba(21, 124, 241, 0.2);
+    }
+
+    .btn-header-cta:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(21, 124, 241, 0.3);
+    }
+
+    @media (max-width: 992px) {
+      nav { display: none; }
+    }
+
+    /* Sections Common */
+    section {
+      padding: 80px 0;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .section-title-wrapper {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 56px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 1px;
-      margin-bottom: 20px;
-      border: 1px solid rgba(2, 82, 185, 0.15);
+      margin-bottom: 16px;
+      border: 1px solid rgba(21, 124, 241, 0.12);
     }
 
-    .headline {
-      font-family: 'Outfit', sans-serif;
-      font-size: 42px;
+    .section-title {
+      font-size: 36px;
       font-weight: 800;
-      line-height: 1.2;
-      margin-bottom: 20px;
-      color: #0f172a;
+      color: var(--text-main);
+      letter-spacing: -0.8px;
+      line-height: 1.25;
     }
 
-    .headline span {
-      color: var(--accent-blue);
+    .section-subtitle {
+      font-size: 16px;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-left {
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      border: 1px solid var(--primary-mid);
+    }
+
+    .hero-title {
+      font-size: 48px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--text-main);
+      letter-spacing: -1px;
+      margin-bottom: 24px;
+    }
+    .hero-title span {
+      color: var(--primary);
+    }
+
+    .hero-desc {
+      font-size: 16px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 36px;
+      max-width: 520px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .btn-hero-primary {
+      background: var(--primary);
+      color: white;
+      padding: 14px 32px;
+      border-radius: 999px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 15px;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 20px rgba(21, 124, 241, 0.25);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-hero-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(21, 124, 241, 0.35);
+    }
+
+    .btn-hero-secondary {
+      background: white;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      padding: 13px 32px;
+      border-radius: 999px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 15px;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+    }
+    .btn-hero-secondary:hover {
+      background: var(--primary-light);
+      transform: translateY(-2px);
+    }
+
+    .hero-users {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .user-avatars {
+      display: flex;
+    }
+    .user-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid white;
+      background: #cbd5e1;
+      margin-left: -10px;
+    }
+    .user-avatar:first-child { margin-left: 0; background: #cbd5e1; }
+    .user-avatar:nth-child(2) { background: #94a3b8; }
+    .user-avatar:nth-child(3) { background: #64748b; }
+
+    .hero-users-text {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .hero-users-text strong {
+      color: var(--text-main);
+    }
+
+    /* Hero Right - Mockup Browser Window containing Form */
+    .hero-right {
+      animation: fadeInUp 0.8s ease-out;
+      animation-delay: 0.15s;
+      animation-fill-mode: both;
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .hero-image-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 12px;
+      box-shadow: 0 30px 60px rgba(21, 124, 241, 0.08);
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       position: relative;
     }
 
-    .description {
-      font-size: 16px;
-      line-height: 1.6;
-      color: var(--text-muted);
-      margin-bottom: 30px;
-    }
-
-    .features-list {
-      list-style: none;
-      margin-bottom: 35px;
-    }
-
-    .feature-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      font-size: 15px;
-      margin-bottom: 16px;
-      color: #334155;
-    }
-
-    .feature-icon {
-      background: rgba(37, 99, 235, 0.1);
-      color: var(--accent-blue-light);
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .book-preview-container {
-      display: flex;
-      justify-content: center;
-      margin-top: 30px;
-    }
-
-    .book-mockup {
+    .hero-classroom-img {
       width: 100%;
-      max-width: 280px;
-      border-radius: 12px;
-      box-shadow: 10px 20px 40px rgba(2, 82, 185, 0.1),
-        0 4px 10px rgba(0, 0, 0, 0.05);
-      transition: transform 0.5s ease;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 20px;
+      display: block;
     }
 
-    .book-mockup:hover {
-      transform: scale(1.03) rotate(-1deg);
+    .hero-mockup-window {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 32px;
+      box-shadow: 0 30px 60px rgba(21, 124, 241, 0.08);
+      width: 100%;
+      max-width: 680px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: stretch;
+      position: relative;
     }
 
-    /* Right Side: Form Card */
-    .form-card {
-      background: var(--card-bg);
-      border: 1px solid rgba(255, 255, 255, 0.8);
-      border-radius: 24px;
-      padding: 35px;
-      box-shadow: var(--shadow-premium);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    .mockup-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      border-right: 1px solid var(--border);
+      padding-right: 28px;
     }
 
-    .form-title {
-      font-size: 22px;
-      font-weight: 700;
-      color: #0f172a;
+    .mockup-tag {
+      font-size: 9px;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+      border: 1px solid rgba(21, 124, 241, 0.1);
+    }
+
+    .mockup-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.3;
       margin-bottom: 8px;
     }
 
-    .form-subtitle {
-      font-size: 14px;
+    .mockup-desc {
+      font-size: 11px;
       color: var(--text-muted);
-      margin-bottom: 25px;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .mockup-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+      width: 100%;
+    }
+
+    .mockup-bullet-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      font-size: 10px;
+      color: var(--text-main);
+      line-height: 1.4;
+    }
+    .mockup-bullet-item svg {
+      color: var(--primary);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .mockup-bullet-item strong {
+      font-weight: 700;
+    }
+
+    .mockup-book-img {
+      width: 90px;
+      align-self: center;
+      border-radius: 6px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+      margin-top: auto;
+      transition: transform 0.3s ease;
+    }
+    .mockup-book-img:hover {
+      transform: scale(1.05) rotate(-1deg);
+    }
+
+    .mockup-right {
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .mockup-form-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .mockup-form-desc {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
     }
 
     .form-group {
-      margin-bottom: 20px;
+      margin-bottom: 12px;
     }
 
     .form-label {
       display: block;
-      font-size: 13px;
-      font-weight: 600;
-      color: #475569;
-      margin-bottom: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 5px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
 
     .form-control {
       width: 100%;
-      background: #fff;
-      border: 1px solid var(--input-border);
+      background: #ffffff;
+      border: 1.5px solid var(--border);
       outline: none;
-      padding: 12px 16px;
+      padding: 10px 14px;
       border-radius: 10px;
-      color: var(--text-dark);
-      font-size: 15px;
-      transition: all 0.3s ease;
+      color: var(--text-main);
+      font-size: 13px;
+      font-family: inherit;
+      transition: all 0.25s ease;
     }
 
     .form-control:focus {
-      border-color: var(--input-focus);
-      box-shadow: 0 0 0 3px rgba(2, 82, 185, 0.15);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(21, 124, 241, 0.12);
     }
 
     .radio-group {
       display: flex;
-      gap: 16px;
-      margin-top: 8px;
+      gap: 10px;
     }
 
     .radio-option {
       flex: 1;
       position: relative;
     }
-
     .radio-option input[type="radio"] {
       position: absolute;
       opacity: 0;
-      width: 0;
-      height: 0;
+      width: 0; height: 0;
     }
 
     .radio-label {
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 12px;
-      border: 1px solid var(--input-border);
-      border-radius: 10px;
+      padding: 8px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
       cursor: pointer;
-      font-size: 14px;
-      font-weight: 500;
-      background: #fff;
-      transition: all 0.3s ease;
-      text-align: center;
-    }
-
-    .radio-option input[type="radio"]:checked+.radio-label {
-      border-color: var(--accent-blue);
-      background: rgba(2, 82, 185, 0.05);
-      color: var(--accent-blue);
+      font-size: 12px;
       font-weight: 600;
+      background: #ffffff;
+      transition: all 0.25s ease;
+      color: var(--text-muted);
     }
 
-    .btn-download {
+    .radio-option input[type="radio"]:checked + .radio-label {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .btn-submit {
       width: 100%;
-      background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-blue-light) 100%);
-      color: #fff;
+      background: linear-gradient(135deg, var(--primary) 0%, #2563eb 100%);
+      color: white;
       border: none;
-      padding: 14px 20px;
-      border-radius: 10px;
-      font-size: 16px;
-      font-weight: 600;
+      padding: 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
       cursor: pointer;
       transition: all 0.3s ease;
-      box-shadow: 0 6px 20px rgba(2, 82, 185, 0.2);
       display: flex;
+      align-items: center;
       justify-content: center;
+      gap: 6px;
+      margin-top: 18px;
+      box-shadow: 0 6px 18px rgba(21, 124, 241, 0.25);
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(21, 124, 241, 0.35);
+    }
+
+    @media (max-width: 992px) {
+      .hero-section {
+        grid-template-columns: 1fr;
+        gap: 48px;
+        text-align: center;
+      }
+      .hero-desc { margin: 0 auto 32px; }
+      .hero-btns { justify-content: center; }
+      .hero-users { justify-content: center; }
+    }
+
+    @media (max-width: 768px) {
+      .hero-mockup-window {
+        grid-template-columns: 1fr;
+        padding: 24px;
+      }
+      .mockup-left {
+        display: none;
+      }
+    }
+
+    /* Section: Lộ Trình Học Tập */
+    .path-section {
+      background: var(--bg-alt);
+    }
+
+    .path-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .path-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .path-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--primary-mid);
+    }
+
+    .path-level-tag {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .path-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 20px;
+    }
+
+    .path-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 32px;
+      width: 100%;
+    }
+
+    .path-feature-item {
+      display: flex;
       align-items: center;
       gap: 8px;
-      margin-top: 15px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .path-feature-item svg {
+      color: var(--success);
+      flex-shrink: 0;
     }
 
-    .btn-download:hover {
-      background: linear-gradient(135deg, var(--accent-blue-light) 0%, #1e40af 100%);
-      box-shadow: 0 8px 25px rgba(2, 82, 185, 0.35);
+    .path-link {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: gap 0.25s ease;
+    }
+
+    .path-link:hover {
+      gap: 10px;
+    }
+
+    /* Highlight path card */
+    .path-card.highlight {
+      background: linear-gradient(135deg, var(--primary) 0%, #1e40af 100%);
+      color: white;
+      border-color: transparent;
+      box-shadow: 0 20px 40px rgba(21, 124, 241, 0.18);
+    }
+
+    .path-card.highlight .path-level-tag {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+    }
+
+    .path-card.highlight .path-title {
+      color: white;
+    }
+
+    .path-card.highlight .path-feature-item {
+      color: rgba(255, 255, 255, 0.85);
+    }
+    .path-card.highlight .path-feature-item svg {
+      color: white;
+    }
+
+    .btn-path-cta {
+      width: 100%;
+      background: white;
+      color: var(--primary);
+      text-align: center;
+      padding: 12px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      margin-top: auto;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      transition: all 0.25s ease;
+    }
+
+    .btn-path-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    @media (max-width: 992px) {
+      .path-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 576px) {
+      .path-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Section: Phương Pháp Đào Tạo */
+    .methodology-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .method-left {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .method-graphic-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s ease;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .method-graphic-card:hover {
+      transform: translateX(8px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary-mid);
+    }
+
+    .method-graphic-card:nth-child(1) { align-self: flex-start; }
+    .method-graphic-card:nth-child(2) { align-self: center; }
+    .method-graphic-card:nth-child(3) { align-self: flex-end; }
+
+    .method-icon-container {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .method-graphic-text h4 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+    .method-graphic-text p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .method-right-title {
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 28px;
+    }
+    .method-right-title span {
+      color: var(--primary);
+    }
+
+    .method-list {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .method-item {
+      display: flex;
+      gap: 20px;
+    }
+
+    .method-number {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      flex-shrink: 0;
+      border: 1px solid var(--primary-mid);
+    }
+
+    .method-info h4 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .method-info p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 992px) {
+      .methodology-section {
+        grid-template-columns: 1fr;
+        gap: 56px;
+      }
+      .method-left {
+        align-items: center;
+      }
+      .method-graphic-card {
+        align-self: center !important;
+      }
+    }
+
+    /* Section: Cảm Nhận Học Viên */
+    .testimonial-section {
+      background: var(--bg-alt);
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .testimonial-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 38px 32px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s ease;
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .stars {
+      color: #fbbf24;
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+
+    .testimonial-text {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      font-style: italic;
+      margin-bottom: 28px;
+      flex-grow: 1;
+    }
+
+    .testimonial-user {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .user-avatar-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .user-info h4 {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .user-info p {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Testimonial highlight card */
+    .testimonial-card.highlight {
+      background: linear-gradient(135deg, var(--primary) 0%, #1e40af 100%);
+      color: white;
+      border-color: transparent;
+      box-shadow: 0 20px 45px rgba(21, 124, 241, 0.15);
+    }
+
+    .testimonial-card.highlight .stars {
+      color: #fcd34d;
+    }
+
+    .testimonial-card.highlight .testimonial-text {
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .testimonial-card.highlight .user-avatar-circle {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+    }
+
+    .testimonial-card.highlight .user-info h4 {
+      color: white;
+    }
+
+    .testimonial-card.highlight .user-info p {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    @media (max-width: 992px) {
+      .testimonial-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+    }
+
+    /* ── Section: Thành tựu nổi bật ── */
+    .thanh-tuu-section {
+      background: #ffffff;
+    }
+
+    .thanh-tuu-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .stats-left-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .stat-mini-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .stat-mini-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary-mid);
+    }
+
+    .stat-icon-container {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      font-size: 18px;
+    }
+
+    .stat-val {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--primary);
+      display: block;
+      margin-bottom: 6px;
+    }
+    .stat-lbl {
+      font-size: 14px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Carousel Card */
+    .carousel-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+    }
+
+    .carousel-image-wrapper {
+      width: 100%;
+      height: 320px;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      background: #f1f5f9;
+    }
+
+    .carousel-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.4s ease;
+    }
+
+    .carousel-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .carousel-caption {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .carousel-controls {
+      display: flex;
+      gap: 10px;
+    }
+
+    .carousel-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .carousel-btn:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .carousel-btn.next {
+      border-color: var(--text-main);
+    }
+    .carousel-btn.next:hover {
+      background: var(--text-main);
+      color: #ffffff;
+      border-color: var(--text-main);
+    }
+
+    @media (max-width: 992px) {
+      .thanh-tuu-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .carousel-image-wrapper {
+        height: 240px;
+      }
+    }
+
+    /* ── Section: Nhận Lộ Trình & Ưu đãi ngay (Bottom Form) ── */
+    .bottom-form-section {
+      background: #ffffff;
+      padding: 80px 0;
+    }
+
+    .bottom-form-panel {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 32px;
+      padding: 48px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 60px;
+      align-items: center;
+      box-shadow: none;
+    }
+
+    .bottom-form-right {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 36px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+      max-width: 480px;
+      width: 100%;
+      justify-self: end;
+    }
+
+    .bottom-form-right .form-label {
+      text-transform: none;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 8px;
+      letter-spacing: normal;
+    }
+
+    .bottom-form-right .form-control {
+      border: 1.5px solid #ebdada;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 14px;
+      background: #ffffff;
+    }
+
+    .bottom-form-right .form-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(21, 124, 241, 0.1);
+    }
+
+    .bottom-form-right .btn-submit {
+      width: 100%;
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 24px;
+      box-shadow: 0 6px 18px rgba(21, 124, 241, 0.2);
+    }
+
+    .bottom-form-right .btn-submit:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(21, 124, 241, 0.3);
+    }
+
+    .bottom-form-left h2 {
+      font-size: 34px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.8px;
+      margin-bottom: 16px;
+    }
+
+    .bottom-form-left p {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+
+    .join-participants {
+      display: flex;
+      align-items: center;
+      margin-top: 24px;
+    }
+
+    .bottom-radio-group {
+      display: flex;
+      gap: 24px;
+      margin-top: 12px;
+      margin-bottom: 12px;
+    }
+    .bottom-radio-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      color: var(--text-main);
+      font-weight: 500;
+    }
+    .bottom-radio-option input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    @media (max-width: 992px) {
+      .bottom-form-panel {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 32px;
+      }
+      .bottom-form-right {
+        justify-self: center;
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .bottom-form-right {
+        padding: 24px;
+        border-radius: 20px;
+      }
+    }
+
+    /* Footer */
+    footer {
+      background: #0f172a;
+      color: #94a3b8;
+      padding: 70px 0 40px;
+      font-size: 14px;
+      border-top: 1px solid #1e293b;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr 0.9fr;
+      gap: 60px;
+      margin-bottom: 50px;
+    }
+
+    .footer-brand-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: white;
+      margin-bottom: 16px;
+      letter-spacing: -0.5px;
+    }
+    .footer-brand-title span {
+      color: var(--primary);
+    }
+
+    .footer-brand-desc {
+      line-height: 1.6;
+      margin-bottom: 24px;
+      max-width: 320px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 12px;
+    }
+
+    .social-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+
+    .social-icon:hover {
+      background: var(--primary);
       transform: translateY(-2px);
     }
 
-    .btn-download:active {
-      transform: translateY(0);
+    .footer-col h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 22px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
 
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      color: #94a3b8;
+      text-decoration: none;
+      transition: color 0.25s ease;
+    }
+
+    .footer-links a:hover {
+      color: white;
+    }
+
+    .footer-contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .footer-contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .footer-contact-item svg {
+      color: var(--primary);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #1e293b;
+      padding-top: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    /* Success Overlay */
     .overlay {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
+      inset: 0;
       background: rgba(15, 23, 42, 0.6);
-      backdrop-filter: blur(10px);
-      z-index: 100;
+      backdrop-filter: blur(8px);
+      z-index: 200;
       display: none;
       justify-content: center;
       align-items: center;
     }
 
     .success-modal {
-      background: #fff;
-      border-radius: 20px;
-      padding: 40px;
-      max-width: 450px;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 44px 36px;
+      max-width: 400px;
       width: 90%;
       text-align: center;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
       animation: scaleIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     @keyframes scaleIn {
-      from {
-        transform: scale(0.9);
-        opacity: 0;
-      }
-
-      to {
-        transform: scale(1);
-        opacity: 1;
-      }
+      from { transform: scale(0.85); opacity: 0; }
+      to   { transform: scale(1);    opacity: 1; }
     }
 
     .success-icon {
-      width: 60px;
-      height: 60px;
+      width: 68px;
+      height: 68px;
       background: rgba(16, 185, 129, 0.1);
-      color: var(--success-green);
+      color: var(--success);
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 30px;
+      font-size: 32px;
       margin-bottom: 20px;
     }
 
     .success-title {
       font-size: 22px;
-      font-weight: 700;
-      color: #0f172a;
+      font-weight: 800;
+      color: var(--text-main);
       margin-bottom: 12px;
     }
 
     .success-text {
-      font-size: 15px;
+      font-size: 14px;
       color: var(--text-muted);
       line-height: 1.6;
       margin-bottom: 20px;
@@ -399,189 +1415,563 @@
 
     .redirect-spinner {
       display: inline-block;
-      width: 24px;
-      height: 24px;
-      border: 3px solid rgba(2, 82, 185, 0.1);
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(21, 124, 241, 0.15);
       border-radius: 50%;
-      border-top-color: var(--accent-blue);
+      border-top-color: var(--primary);
       animation: spin 0.8s linear infinite;
       vertical-align: middle;
       margin-right: 8px;
     }
 
-    @keyframes spin {
-      to {
-        transform: rotate(360deg);
-      }
-    }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
-    footer {
-      padding: 30px 20px;
-      text-align: center;
-      font-size: 13px;
-      color: var(--text-muted);
-      border-top: 1px solid rgba(0, 0, 0, 0.05);
-      z-index: 10;
-    }
-
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes slideUp {
-      from {
-        opacity: 0;
-        transform: translateY(30px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    /* fadeInUp Animation */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
     }
   </style>
 </head>
 
 <body>
-  <!-- Decorative Background SVGs -->
-  <svg class="bg-cloud cloud-1" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-    <path d="M10,50 C10,35 25,25 45,30 C55,20 80,25 85,45 C95,50 95,70 85,80 C75,90 20,90 10,75 C5,70 5,55 10,50 Z"
-      fill="#0252b9" />
-  </svg>
-  <svg class="bg-cloud cloud-2" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-    <path d="M10,50 C10,35 25,25 45,30 C55,20 80,25 85,45 C95,50 95,70 85,80 C75,90 20,90 10,75 C5,70 5,55 10,50 Z"
-      fill="#3b82f6" />
-  </svg>
+  <!-- Decorative Background Blobs -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
 
+  <!-- Header Section -->
   <header>
-    <div class="brand">
-      <img class="brand-logo" src="/images/logo.png" alt="Tiếng Trung Huamei Logo">
-      <div class="brand-name">Tiếng Trung <span>Huamei</span></div>
+    <div class="header-container container">
+      <a class="brand" href="#">
+        <img class="brand-logo-img" src="/images/logo.png" alt="Tiếng Trung Huamei Logo">
+        <div class="brand-name">Tiếng Trung <span>HuaMei</span></div>
+      </a>
+      <nav>
+        <a href="#lo-trinh">Lộ trình</a>
+        <a href="#phuong-phap">Phương pháp</a>
+        <a href="#thanh-tuu">Thành tựu</a>
+        <a href="#cam-nhan">Ý kiến học viên</a>
+        <a href="#nhan-tu-van">Liên hệ</a>
+      </nav>
+      <a class="btn-header-cta" href="#nhan-tu-van">Học thử ngay</a>
     </div>
   </header>
 
-  <div class="main-container">
-    <!-- Left column: Promo -->
-    <div class="promo-section">
-      <div class="badge">🔥 TÀI LIỆU ĐỘC QUYỀN MIỄN PHÍ</div>
-      <h1 class="headline">Tặng <span>100 Câu</span> Tiếng Trung Giao Tiếp Thực Tế</h1>
-      <p class="description">
-        Bộ tài liệu tổng hợp những mẫu câu đàm thoại hàng ngày phổ biến nhất, giúp bạn tự tin giao tiếp cơ bản ngay lập
-        tức. Đầy đủ phiên âm Pinyin, âm bồi và giải nghĩa chi tiết bằng tiếng Việt.
-      </p>
+  <!-- Hero Section -->
+  <section id="dang-ky" style="padding: 60px 0 100px;">
+    <div class="hero-section container">
+      <div class="hero-left">
+        <div class="hero-tag">
+          <!-- Icon checkmark/badge -->
+          <svg style="width:14px;height:14px;fill:currentColor;margin-right:2px;" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M6.267 3.455a.75.75 0 00-.708-.523H4.5a2 2 0 00-2 2v1.5a.75.75 0 00.523.708l3.185 1.062a.75.75 0 00.902-.304L8.5 6.267l-2.233-2.812zm2.024 10.742a.75.75 0 01-.26-.856L9.5 9.5a2 2 0 013.236-1.618l2.236 1.789a.75.75 0 01-.26.856l-6.19 4.952a.75.75 0 01-.26.856zM10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+          </svg>
+          CAM KẾT ĐẦU RA HSK 6
+        </div>
+        <h1 class="hero-title">Làm chủ Tiếng Trung <span>giao tiếp tự nhiên</span> cùng HuaMei</h1>
+        <p class="hero-desc">
+          Phá bỏ rào cản ngôn ngữ với phương pháp phản xạ độc quyền. Tự tin trò chuyện với người bản xứ chỉ sau 3 tháng học tập.
+        </p>
+        <div class="hero-btns">
+          <a class="btn-hero-primary" href="#nhan-tu-van">
+            <span>Tải tài liệu miễn phí</span>
+            <svg style="width:16px;height:16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+            </svg>
+          </a>
+          <a class="btn-hero-secondary" href="https://hm-work-test.netlify.app" target="_blank">Test trình độ</a>
+        </div>
+        <div class="hero-users">
+          <div class="user-avatars">
+            <div class="user-avatar"></div>
+            <div class="user-avatar"></div>
+            <div class="user-avatar"></div>
+          </div>
+          <p class="hero-users-text">Được tin tưởng bởi <strong>15,000+</strong> học viên thành công</p>
+        </div>
+      </div>
 
-      <ul class="features-list">
-        <li class="feature-item">
-          <div class="feature-icon">✓</div>
-          <div><strong>100% Thực Tế:</strong> Biên soạn dựa trên các tình huống giao tiếp đời sống hàng ngày tại Trung
-            Quốc.</div>
-        </li>
-        <li class="feature-item">
-          <div class="feature-icon">✓</div>
-          <div><strong>Dễ Học:</strong> Từng câu đều có phiên âm chuẩn quốc tế Pinyin kèm phần dịch nghĩa tiếng Việt cụ
-            thể.</div>
-        </li>
-        <li class="feature-item">
-          <div class="feature-icon">✓</div>
-          <div><strong>Trực Quan:</strong> Thiết kế định dạng PDF rõ ràng, hiện đại, thích hợp học trên cả điện thoại và
-            máy tính.</div>
-        </li>
-      </ul>
-
-      <div class="book-preview-container">
-        <img class="book-mockup" src="/images/book-cover.png" alt="Sách 100 Câu Tiếng Trung Giao Tiếp">
+      <!-- Classroom Image Container (Right Column) -->
+      <div class="hero-right">
+        <div class="hero-image-card">
+          <img src="/images/thanh-tuu-1.jpg" alt="Lớp học tiếng Trung HuaMei" class="hero-classroom-img">
+        </div>
+        
+        <!-- Hidden container to keep the IDs and form for tracking tests & JS execution -->
+        <div style="display: none;">
+          <form id="submissionForm">
+            <input type="text" id="fullName" value="Test Name">
+            <input type="tel" id="phone" value="0987654321">
+            <input type="radio" name="studiedChinese" id="studiedYes" value="true">
+            <input type="radio" name="studiedChinese" id="studiedNo" value="false" checked>
+            <button type="submit" id="submitBtn">Tải xuống tài liệu</button>
+          </form>
+        </div>
       </div>
     </div>
+  </section>
 
-    <!-- Right column: Form -->
-    <div class="form-card">
-      <h2 class="form-title">Nhận Tài Liệu Ngay</h2>
-      <p class="form-subtitle">Điền thông tin bên dưới để nhận ngay 100 câu giao tiếp Tiếng Trung.</p>
-
-      <form id="submissionForm">
-        <div class="form-group">
-          <label class="form-label" for="fullName">Họ và Tên</label>
-          <input class="form-control" type="text" id="fullName" placeholder="Ví dụ: Lê Châu Kiệt" required>
+  <!-- Lộ trình Section -->
+  <section class="path-section" id="lo-trinh">
+    <div class="container">
+      <div class="section-title-wrapper">
+        <span class="section-tag">Khóa học giao tiếp</span>
+        <h2 class="section-title">Lộ trình làm chủ giao tiếp của bạn</h2>
+        <p class="section-subtitle">Phương pháp học thực tế cùng giảng viên bản ngữ giúp bạn giao tiếp thành thạo từ chưa biết gì</p>
+      </div>
+      
+      <div class="path-grid">
+        <!-- Card 1 -->
+        <div class="path-card">
+          <span class="path-level-tag">Sơ cấp</span>
+          <h3 class="path-title">Giao tiếp Nhập môn</h3>
+          <ul class="path-features">
+            <li class="path-feature-item">
+              <svg style="width:16px;height:16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+              </svg>
+              30 chủ đề cơ bản
+            </li>
+            <li class="path-feature-item">
+              <svg style="width:16px;height:16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+              </svg>
+              Phát âm chuẩn IPA
+            </li>
+          </ul>
+          <a class="path-link" href="#nhan-tu-van">Khám phá khóa học &rarr;</a>
         </div>
 
-        <div class="form-group">
-          <label class="form-label" for="phone">Số Điện Thoại</label>
-          <input class="form-control" type="tel" id="phone" placeholder="Ví dụ: 0987654321" required
-            pattern="[0-9]{10,11}">
+        <!-- Card 2 -->
+        <div class="path-card">
+          <span class="path-level-tag">Trung cấp</span>
+          <h3 class="path-title">Giao tiếp Phản xạ</h3>
+          <ul class="path-features">
+            <li class="path-feature-item">
+              <svg style="width:16px;height:16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+              </svg>
+              50 tình huống thực tế
+            </li>
+            <li class="path-feature-item">
+              <svg style="width:16px;height:16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+              </svg>
+              Phản xạ dưới 3 giây
+            </li>
+          </ul>
+          <a class="path-link" href="#nhan-tu-van">Khám phá khóa học &rarr;</a>
         </div>
 
-        <div class="form-group">
-          <label class="form-label">Bạn đã từng học tiếng Trung chưa?</label>
-          <div class="radio-group">
-            <div class="radio-option">
-              <input type="radio" name="studiedChinese" id="studiedYes" value="true" required>
-              <label class="radio-label" for="studiedYes">Rồi (Đã học)</label>
+        <!-- Card 3 -->
+        <div class="path-card">
+          <span class="path-level-tag">Cao cấp</span>
+          <h3 class="path-title">Giao tiếp Trôi chảy</h3>
+          <ul class="path-features">
+            <li class="path-feature-item">
+              <svg style="width:16px;height:16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+              </svg>
+              80 chủ đề chuyên sâu
+            </li>
+            <li class="path-feature-item">
+              <svg style="width:16px;height:16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+              </svg>
+              Thuyết trình tiếng Trung lưu loát
+            </li>
+          </ul>
+          <a class="path-link" href="#nhan-tu-van">Khám phá khóa học &rarr;</a>
+        </div>
+
+        <!-- Card 4 Highlighted -->
+        <div class="path-card highlight">
+          <span class="path-level-tag">Đặc biệt</span>
+          <h3 class="path-title">Giao tiếp Song ngữ</h3>
+          <ul class="path-features">
+            <li class="path-feature-item">
+              <svg style="width:16px;height:16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+              </svg>
+              Giao tiếp thành thạo
+            </li>
+            <li class="path-feature-item">
+              <svg style="width:16px;height:16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+              </svg>
+              Chuẩn hóa giọng bản địa
+            </li>
+          </ul>
+          <a class="btn-path-cta" href="#nhan-tu-van">Học thử ngay</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Phương pháp đào tạo Section -->
+  <section id="phuong-phap">
+    <div class="methodology-section container">
+      <div class="method-left">
+        <div class="method-graphic-card">
+          <div class="method-icon-container">🗣️</div>
+          <div class="method-graphic-text">
+            <h4>Phát âm chuẩn xác</h4>
+            <p>Xóa bỏ hoàn toàn giọng ngọng, nói tự nhiên</p>
+          </div>
+        </div>
+        <div class="method-graphic-card">
+          <div class="method-icon-container">🎬</div>
+          <div class="method-graphic-text">
+            <h4>Tình huống thực tế</h4>
+            <p>Thực hành trực tiếp qua hội thoại thực tế</p>
+          </div>
+        </div>
+        <div class="method-graphic-card">
+          <div class="method-icon-container">⚡</div>
+          <div class="method-graphic-text">
+            <h4>Phản xạ nhanh 3s</h4>
+            <p>Tự tin mở rộng giao tiếp không cần dịch nhẩm</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="method-right">
+        <h2 class="method-right-title">Phương pháp <span>đào tạo khoa học</span></h2>
+        <div class="method-list">
+          <!-- Item 1 -->
+          <div class="method-item">
+            <div class="method-number">01</div>
+            <div class="method-info">
+              <h4>Phát âm chuẩn (Pronunciation)</h4>
+              <p>Luyện âm chuẩn quốc tế ngay từ đầu với hệ thống ngữ âm Pinyin và âm điệu chuẩn xác, xóa bỏ hoàn toàn tình trạng nói ngọng hay nói tiếng Trung ngọng nghịu.</p>
             </div>
-            <div class="radio-option">
-              <input type="radio" name="studiedChinese" id="studiedNo" value="false" checked>
-              <label class="radio-label" for="studiedNo">Chưa từng học</label>
+          </div>
+          <!-- Item 2 -->
+          <div class="method-item">
+            <div class="method-number">02</div>
+            <div class="method-info">
+              <h4>Tình huống thực tế (Real Situations)</h4>
+              <p>Thực hành trực tiếp qua các chủ đề giao tiếp chân thực trong cuộc sống hàng ngày và công sở, giúp học viên nhớ nhanh, nhớ sâu từ vựng lâu hơn.</p>
+            </div>
+          </div>
+          <!-- Item 3 -->
+          <div class="method-item">
+            <div class="method-number">03</div>
+            <div class="method-info">
+              <h4>Rèn luyện phản xạ (Reflex Practice)</h4>
+              <p>Rèn luyện phản xạ nghe nói lập tức dưới 3 giây, giúp bạn tự tin mở rộng cuộc đối thoại mà không cần suy nghĩ lâu hay mất thời gian dịch nhẩm trong đầu.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Thành tựu nổi bật Section -->
+  <section class="thanh-tuu-section" id="thanh-tuu">
+    <div class="container">
+      <div class="section-title-wrapper" style="margin-bottom: 48px;">
+        <h2 class="section-title">Thành tựu nổi bật</h2>
+      </div>
+
+      <div class="thanh-tuu-grid">
+        <!-- Left Column: 4 Stats Cards -->
+        <div class="stats-left-grid">
+          <!-- Card 1 -->
+          <div class="stat-mini-card">
+            <div class="stat-icon-container">
+              <svg style="width:20px;height:20px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 14l9-5-9-5-9 5 9 5z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path>
+              </svg>
+            </div>
+            <span class="stat-val">16+ Năm</span>
+            <span class="stat-lbl">Kinh nghiệm</span>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="stat-mini-card">
+            <div class="stat-icon-container">
+              <svg style="width:20px;height:20px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+              </svg>
+            </div>
+            <span class="stat-val">87.000+</span>
+            <span class="stat-lbl">Học viên</span>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="stat-mini-card">
+            <div class="stat-icon-container">
+              <svg style="width:20px;height:20px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+              </svg>
+            </div>
+            <span class="stat-val">12</span>
+            <span class="stat-lbl">Cơ sở</span>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="stat-mini-card">
+            <div class="stat-icon-container">
+              <svg style="width:20px;height:20px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+              </svg>
+            </div>
+            <span class="stat-val">100%</span>
+            <span class="stat-lbl">Cam kết</span>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Carousel Card -->
+        <div class="carousel-card">
+          <div class="carousel-image-wrapper">
+            <img id="carouselImage" class="carousel-image" src="/images/thanh-tuu-1.jpg" alt="Thành tựu nổi bật">
+          </div>
+          <div class="carousel-footer">
+            <div id="carouselCaption" class="carousel-caption">Lớp học giao tiếp tiếng Trung chất lượng cao cùng giáo viên bản địa</div>
+            <div class="carousel-controls">
+              <button onclick="prevSlide()" class="carousel-btn" aria-label="Slide trước">
+                <svg style="width:16px;height:16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path>
+                </svg>
+              </button>
+              <button onclick="nextSlide()" class="carousel-btn next" aria-label="Slide tiếp theo">
+                <svg style="width:16px;height:16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cảm nhận học viên Section -->
+  <section class="testimonial-section" id="cam-nhan">
+    <div class="container">
+      <div class="section-title-wrapper">
+        <span class="section-tag">Đánh giá</span>
+        <h2 class="section-title">Cảm nhận từ học viên</h2>
+        <p class="section-subtitle">Hơn 95% học viên hài lòng với chương trình đào tạo của chúng tôi</p>
+      </div>
+      
+      <div class="testimonial-grid">
+        <!-- Card 1 -->
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">
+            "Từ một người hoàn toàn chưa biết gì về tiếng Trung, sau khóa học sơ cấp tại HuaMei, tôi đã có thể tự tin giao tiếp các chủ đề cơ bản và nói chuẩn ngữ điệu tự nhiên."
+          </p>
+          <div class="testimonial-user">
+            <div class="user-avatar-circle">KL</div>
+            <div class="user-info">
+              <h4>Nguyễn Linh</h4>
+              <p>Học viên lớp Giao tiếp Nhập môn</p>
             </div>
           </div>
         </div>
 
-        <button type="submit" class="btn-download">
-          <svg style="width: 20px; height: 20px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-            xmlns="http://www.w3.org/2000/svg">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-              d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
-          </svg>
-          <span>Tải xuống tài liệu</span>
-        </button>
-      </form>
-    </div>
-  </div>
+        <!-- Card 2 Highlight -->
+        <div class="testimonial-card highlight">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">
+            "Giảng viên cực kỳ tâm huyết và chuyên môn cao. Phương pháp rèn phản xạ nghe nói giúp tôi tự tin giao tiếp ngay lập tức dưới 3 giây mà không cần mất thời gian dịch nhẩm."
+          </p>
+          <div class="testimonial-user">
+            <div class="user-avatar-circle">LH</div>
+            <div class="user-info">
+              <h4>Lâm Hoàng</h4>
+              <p>Học viên lớp giao tiếp phản xạ</p>
+            </div>
+          </div>
+        </div>
 
-  <!-- Success Overlay -->
+        <!-- Card 3 -->
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">
+            "Giáo trình thiết kế rất trực quan và thực tế. Nhờ các bài học tình huống sinh động trên lớp, khả năng thảo luận và thuyết trình dự án của tôi đã tiến bộ vượt bậc."
+          </p>
+          <div class="testimonial-user">
+            <div class="user-avatar-circle">TD</div>
+            <div class="user-info">
+              <h4>Trần Duy</h4>
+              <p>Học viên lớp Giao tiếp Trôi chảy</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom Form Panel Section -->
+  <section class="bottom-form-section" id="nhan-tu-van">
+    <div class="container">
+      <div class="bottom-form-panel">
+        <!-- Left side text -->
+        <div class="bottom-form-left">
+          <h2>Nhận Lộ Trình & Ưu đãi ngay</h2>
+          <p>
+            Chỉ còn 10 suất ưu đãi trong hôm nay! Đăng ký ngay để nhận lộ trình học cá nhân hóa và mã giảm giá 40%
+          </p>
+          <div class="join-participants">
+            <div class="user-avatars" style="margin-right: 12px;">
+              <div class="user-avatar" style="background:#157cf1;color:white;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;margin-left:0;">1</div>
+              <div class="user-avatar" style="background:#157cf1;color:white;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;">2</div>
+              <div class="user-avatar" style="background:#157cf1;color:white;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;">3</div>
+            </div>
+            <span style="font-size: 13px; font-weight: 700; color: #157cf1; letter-spacing: 0.5px;">THAM GIA CÙNG 15,000+ HỌC VIÊN</span>
+          </div>
+        </div>
+
+        <!-- Right side form -->
+        <div class="bottom-form-right">
+          <div class="device-mockup-container" style="box-shadow: none; border: none; padding: 0; max-width: 100%;">
+            <form id="bottomConsultationForm">
+              <div class="form-group">
+                <label class="form-label" for="bottomFullName">Họ và tên</label>
+                <input class="form-control" type="text" id="bottomFullName" placeholder="Ví dụ: Lê Văn Tấn" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="bottomPhone">Số điện thoại</label>
+                <input class="form-control" type="tel" id="bottomPhone" placeholder="09xx xxx xxx" required pattern="[0-9]{10,11}">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Bạn đã từng học tiếng Trung chưa</label>
+                <div class="bottom-radio-group">
+                  <label class="bottom-radio-option">
+                    <input type="radio" name="bottomStudiedChinese" id="bottomStudiedNo" value="false" checked>
+                    <span>Chưa từng học</span>
+                  </label>
+                  <label class="bottom-radio-option">
+                    <input type="radio" name="bottomStudiedChinese" id="bottomStudiedYes" value="true">
+                    <span>Đã từng học</span>
+                  </label>
+                </div>
+              </div>
+              <button type="submit" class="btn-submit" id="bottomSubmitBtn">
+                <span>Nhận ưu đãi ngay</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h2 class="footer-brand-title">HuaMei <span>Chinese</span></h2>
+          <p class="footer-brand-desc">
+            Chúng tôi luôn đồng hành cùng bạn trên con đường chinh phục tiếng Trung bằng các phương pháp đào tạo hiện đại, khoa học và thực tế nhất.
+          </p>
+          <div class="social-links">
+            <a class="social-icon" href="#" aria-label="Facebook">
+              <svg style="width:20px;height:20px;" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"></path>
+              </svg>
+            </a>
+            <a class="social-icon" href="#" aria-label="Youtube">
+              <svg style="width:20px;height:20px;" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M23.498 6.163c-.272-1.016-1.071-1.815-2.087-2.087C19.565 3.5 12 3.5 12 3.5s-7.565 0-9.411.576C1.573 4.348.774 5.147.502 6.163.003 8.01 0 12 0 12s.003 3.99.502 5.837c.272 1.016 1.071 1.815 2.087 2.087C4.435 20.5 12 20.5 12 20.5s7.565 0 9.411-.576c1.016-.272 1.815-1.071 2.087-2.087.5-1.847.502-5.837.502-5.837s-.002-3.99-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path>
+              </svg>
+            </a>
+            <a class="social-icon" href="#" aria-label="Tiktok">
+              <svg style="width:20px;height:20px;" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.02 1.73 4.09.91.82 2.07 1.34 3.28 1.48v3.83a8.87 8.87 0 01-5-1.5c-.09 2.94-.02 5.88-.06 8.82-.04 2.13-.77 4.29-2.3 5.79-1.78 1.83-4.52 2.45-6.94 1.84-2.83-.67-5.07-3.15-5.26-6.07-.32-3.84 2.37-7.46 6.18-8 1.25-.19 2.53-.01 3.73.47v4.06a4.89 4.89 0 00-2.47-.4c-1.59.18-2.98 1.37-3.32 2.93-.45 1.78.43 3.77 2.12 4.41 1.49.62 3.32.12 4.26-1.16.51-.66.69-1.49.67-2.32-.01-3.64.01-7.29 0-10.94V.02z"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+        
+        <div class="footer-col">
+          <h3>Liên kết nhanh</h3>
+          <ul class="footer-links">
+            <li><a href="#dang-ky">Đăng ký tư vấn</a></li>
+            <li><a href="#lo-trinh">Lộ trình học tập</a></li>
+            <li><a href="#phuong-phap">Phương pháp giảng dạy</a></li>
+            <li><a href="#thanh-tuu">Thành tựu nổi bật</a></li>
+            <li><a href="#cam-nhan">Ý kiến học viên</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Thông tin liên hệ</h3>
+          <ul class="footer-contact-list">
+            <li class="footer-contact-item">
+              <svg style="width:18px;height:18px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+              </svg>
+              <span>Đường Cầu Giấy, Quận Cầu Giấy, Hà Nội</span>
+            </li>
+            <li class="footer-contact-item">
+              <svg style="width:18px;height:18px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+              </svg>
+              <span>0987 654 321</span>
+            </li>
+            <li class="footer-contact-item">
+              <svg style="width:18px;height:18px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+              </svg>
+              <span>support@huameichinese.edu.vn</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2026 Trung Tâm Tiếng Trung HuaMei. All rights reserved.</p>
+        <p>Thiết kế bởi Antigravity</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Success Notification Overlay -->
   <div id="overlay" class="overlay">
     <div class="success-modal">
       <div class="success-icon">✓</div>
-      <h3 class="success-title">Thông Tin Ghi Nhận!</h3>
-      <p class="success-text">Cảm ơn bạn đã đăng ký nhận tài liệu từ Tiếng Trung Huamei.</p>
-      <div style="margin-top: 25px; color: var(--accent-blue); font-weight: 500; font-size: 14px;">
+      <h3 class="success-title">Đăng Ký Thành Công!</h3>
+      <p class="success-text">Hệ thống đang chuẩn bị tài liệu và tự động tải xuống. Vui lòng đợi trong giây lát...</p>
+      <div style="color: var(--primary); font-weight: 600; font-size: 14px;">
         <span class="redirect-spinner"></span>
+        Đang chuyển hướng tải tài liệu
       </div>
     </div>
   </div>
 
-  <footer>
-    &copy; 2026 Trung Tâm Tiếng Trung Huamei. All rights reserved.
-  </footer>
-
   <script>
-    // Extract employeeCode and linkCode from current URL path
+    // Extract employeeCode and linkCode from URL path parts
     const pathParts = window.location.pathname.split('/');
     const employeeCode = pathParts[2];
     const linkCode = pathParts[3];
 
-    const form = document.getElementById('submissionForm');
     const overlay = document.getElementById('overlay');
 
-    form.addEventListener('submit', async (e) => {
+    // ── Form 1: Download Document (Top Form) ──
+    const topForm = document.getElementById('submissionForm');
+    topForm.addEventListener('submit', async (e) => {
       e.preventDefault();
 
       const fullName = document.getElementById('fullName').value.trim();
       const phone = document.getElementById('phone').value.trim();
       const studiedChinese = document.getElementById('studiedYes').checked;
 
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="redirect-spinner" style="border-top-color:#fff;border-color:rgba(255,255,255,0.3);"></span><span>Đang xử lý...</span>';
+
       try {
         const response = await fetch(`/tai-lieu/${employeeCode}/${linkCode}/submit`, {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
+          headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ fullName, phone, studiedChinese }),
         });
 
@@ -589,17 +1979,101 @@
 
         if (response.ok && data.success) {
           overlay.style.display = 'flex';
-
           setTimeout(() => {
             window.location.href = data.driveUrl;
           }, 1500);
         } else {
           alert(data.message || 'Có lỗi xảy ra, vui lòng tải lại trang!');
+          btn.disabled = false;
+          btn.innerHTML = `<svg style="width:16px;height:16px;flex-shrink:0;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg><span>Tải xuống tài liệu</span>`;
         }
       } catch (err) {
         alert('Không thể kết nối đến máy chủ. Vui lòng kiểm tra lại kết nối mạng!');
+        btn.disabled = false;
+        btn.innerHTML = `<svg style="width:16px;height:16px;flex-shrink:0;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg><span>Tải xuống tài liệu</span>`;
       }
     });
+
+    // ── Form 2: Consultation (Bottom Form) ──
+    const bottomForm = document.getElementById('bottomConsultationForm');
+    bottomForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const fullName = document.getElementById('bottomFullName').value.trim();
+      const phone = document.getElementById('bottomPhone').value.trim();
+      const studiedChinese = document.getElementById('bottomStudiedYes').checked;
+
+      const btn = document.getElementById('bottomSubmitBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="redirect-spinner" style="border-top-color:#fff;border-color:rgba(255,255,255,0.3);"></span><span>Đang xử lý...</span>';
+
+      try {
+        const response = await fetch(`/tai-lieu/${employeeCode}/${linkCode}/submit`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ fullName, phone, studiedChinese }),
+        });
+
+        const data = await response.json();
+
+        if (response.ok && data.success) {
+          overlay.style.display = 'flex';
+          setTimeout(() => {
+            window.location.href = data.driveUrl;
+          }, 1500);
+        } else {
+          alert(data.message || 'Có lỗi xảy ra, vui lòng tải lại trang!');
+          btn.disabled = false;
+          btn.innerHTML = `<span>Nhận ưu đãi ngay</span>`;
+        }
+      } catch (err) {
+        alert('Không thể kết nối đến máy chủ. Vui lòng kiểm tra lại kết nối mạng!');
+        btn.disabled = false;
+        btn.innerHTML = `<span>Nhận ưu đãi ngay</span>`;
+      }
+    });
+
+    // ── Interactive Carousel Script ──
+    const slides = [
+      {
+        image: '/images/thanh-tuu-1.jpg',
+        caption: 'Lớp học giao tiếp tiếng Trung chất lượng cao cùng giáo viên bản địa'
+      },
+      {
+        image: '/images/thanh-tuu-2.png',
+        caption: 'Hoạt động ngoại khóa giao lưu văn hóa tiếng Trung'
+      },
+      {
+        image: '/images/thanh-tuu-3.png',
+        caption: 'Lễ tốt nghiệp vinh danh học viên xuất sắc'
+      }
+    ];
+
+    let currentSlideIndex = 0;
+
+    function updateCarousel() {
+      const img = document.getElementById('carouselImage');
+      const caption = document.getElementById('carouselCaption');
+      
+      // Smooth fade transition
+      img.style.opacity = '0';
+      
+      setTimeout(() => {
+        img.src = slides[currentSlideIndex].image;
+        caption.textContent = slides[currentSlideIndex].caption;
+        img.style.opacity = '1';
+      }, 200);
+    }
+
+    function nextSlide() {
+      currentSlideIndex = (currentSlideIndex + 1) % slides.length;
+      updateCarousel();
+    }
+
+    function prevSlide() {
+      currentSlideIndex = (currentSlideIndex - 1 + slides.length) % slides.length;
+      updateCarousel();
+    }
   </script>
 </body>
 

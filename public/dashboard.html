@@ -5,53 +5,52 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dashboard - Tiếng Trung Huamei</title>
+  <meta name="description" content="Hệ thống quản lý Link Tracking và Leads – Tiếng Trung Huamei.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #0b0f19;
-      --card-bg: rgba(17, 24, 39, 0.7);
-      --card-border: rgba(255, 255, 255, 0.05);
-      --text-main: #f3f4f6;
-      --text-muted: #9ca3af;
-      --primary: #6366f1;
-      --primary-hover: #4f46e5;
-      --success: #10b981;
+      --primary: #157cf1;
+      --primary-light: rgba(21, 124, 241, 0.08);
+      --primary-mid: rgba(21, 124, 241, 0.15);
+      --primary-dark: #0d5cc4;
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-subtle: #F8FAFB;
+      --text-main: #1a1c1e;
+      --text-muted: #64748b;
+      --border: #E2E8F0;
+      --success: #10B981;
       --warning: #f59e0b;
       --danger: #ef4444;
-      --input-bg: #1f2937;
-      --input-border: #374151;
-      --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      --shadow-card: 0 2px 16px rgba(21, 124, 241, 0.07), 0 1px 4px rgba(0,0,0,0.04);
+      --shadow-nav: 0 1px 0 var(--border);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Outfit', sans-serif;
+      font-family: 'Be Vietnam Pro', sans-serif;
     }
 
     body {
-      background: var(--bg-dark);
-      background-image:
-        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.1) 0px, transparent 50%),
-        radial-gradient(at 100% 100%, rgba(219, 39, 119, 0.08) 0px, transparent 50%);
-      background-attachment: fixed;
+      background: var(--bg);
       color: var(--text-main);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
 
-    /* Navbar */
+    /* ── Navbar ── */
     nav {
-      background: rgba(17, 24, 39, 0.8);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--card-border);
-      padding: 16px 40px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 40px;
+      height: 68px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -66,23 +65,19 @@
       gap: 10px;
     }
 
-    .nav-logo {
-      width: 38px;
-      height: 38px;
-      background: linear-gradient(135deg, var(--primary) 0%, #db2777 100%);
-      color: #fff;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 18px;
+    .nav-logo-img {
+      height: 40px;
+      width: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 2px 8px rgba(21,124,241,0.16);
     }
 
     .nav-title {
-      font-weight: 700;
-      font-size: 20px;
-      letter-spacing: -0.5px;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--text-main);
+      letter-spacing: -0.3px;
     }
 
     .nav-user {
@@ -91,13 +86,12 @@
       gap: 20px;
     }
 
-    .user-info {
-      text-align: right;
-    }
+    .user-info { text-align: right; }
 
     .user-name {
-      font-size: 15px;
-      font-weight: 600;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
     }
 
     .user-role {
@@ -107,204 +101,233 @@
 
     .btn-logout {
       background: transparent;
-      border: 1px solid rgba(239, 68, 68, 0.3);
+      border: 1.5px solid rgba(239, 68, 68, 0.3);
       color: var(--danger);
-      padding: 8px 16px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 500;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
       cursor: pointer;
-      transition: all 0.3s ease;
+      transition: all 0.25s ease;
+      font-family: 'Be Vietnam Pro', sans-serif;
     }
 
     .btn-logout:hover {
-      background: rgba(239, 68, 68, 0.1);
+      background: rgba(239, 68, 68, 0.07);
       border-color: var(--danger);
     }
 
-    /* Main Dashboard Layout */
+    /* ── Dashboard Container ── */
     .dashboard-container {
       max-width: 1400px;
       width: 100%;
       margin: 0 auto;
-      padding: 30px 20px;
+      padding: 32px 24px;
       flex-grow: 1;
       display: flex;
       flex-direction: column;
-      gap: 30px;
+      gap: 28px;
     }
 
-    /* Tabs Navigation */
+    /* ── Tabs ── */
     .tabs-nav {
       display: flex;
-      gap: 10px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      padding-bottom: 10px;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 6px;
+      width: fit-content;
+      box-shadow: var(--shadow-card);
     }
 
     .tab-btn {
       background: transparent;
       border: none;
       color: var(--text-muted);
-      padding: 10px 20px;
-      font-size: 15px;
+      padding: 9px 20px;
+      font-size: 14px;
       font-weight: 600;
+      font-family: 'Be Vietnam Pro', sans-serif;
       cursor: pointer;
-      border-radius: 8px;
-      transition: all 0.3s ease;
+      border-radius: 10px;
+      transition: all 0.25s ease;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
 
     .tab-btn:hover {
-      color: #fff;
-      background: rgba(255, 255, 255, 0.03);
+      color: var(--primary);
+      background: var(--primary-light);
     }
 
     .tab-btn.active {
       color: #fff;
       background: var(--primary);
+      box-shadow: 0 4px 12px rgba(21,124,241,0.25);
     }
 
     .tab-content-hidden {
       display: none !important;
     }
 
-    /* Stats Grid */
+    /* ── Stats Grid ── */
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
     }
 
     .stat-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
       padding: 24px;
-      box-shadow: var(--shadow);
-      position: relative;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: all 0.25s ease;
       overflow: hidden;
+      position: relative;
     }
 
-    .stat-card::after {
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(21,124,241,0.12);
+    }
+
+    .stat-card::before {
       content: '';
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 4px;
-      height: 100%;
+      top: 0; left: 0;
+      width: 100%; height: 3px;
     }
 
-    .stat-card.submissions::after {
-      background: var(--primary);
+    .stat-card.submissions::before { background: var(--primary); }
+    .stat-card.views::before { background: var(--warning); }
+    .stat-card.downloads::before { background: var(--success); }
+    .stat-card.conversion::before { background: #ec4899; }
+
+    .stat-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .stat-card.views::after {
-      background: var(--warning);
-    }
+    .stat-card.submissions .stat-icon { background: var(--primary-light); color: var(--primary); }
+    .stat-card.views .stat-icon { background: rgba(245,158,11,0.1); color: var(--warning); }
+    .stat-card.downloads .stat-icon { background: rgba(16,185,129,0.1); color: var(--success); }
+    .stat-card.conversion .stat-icon { background: rgba(236,72,153,0.1); color: #ec4899; }
 
-    .stat-card.downloads::after {
-      background: var(--success);
-    }
-
-    .stat-card.conversion::after {
-      background: #ec4899;
-    }
+    .stat-body {}
 
     .stat-title {
-      font-size: 14px;
-      font-weight: 500;
+      font-size: 12px;
+      font-weight: 600;
       color: var(--text-muted);
-      margin-bottom: 8px;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.6px;
+      margin-bottom: 6px;
     }
 
     .stat-value {
-      font-size: 32px;
+      font-size: 34px;
       font-weight: 800;
-      color: #fff;
+      color: var(--text-main);
+      letter-spacing: -1px;
+      line-height: 1;
     }
 
-    /* Main Content Section Grid */
+    /* ── Content Grid ── */
     .content-grid {
       display: grid;
       grid-template-columns: 1fr 2fr;
-      gap: 30px;
+      gap: 24px;
     }
 
     @media (max-width: 1024px) {
-      .content-grid {
-        grid-template-columns: 1fr;
-      }
+      .content-grid { grid-template-columns: 1fr; }
     }
 
-    /* Cards standard styling */
+    /* ── Panel ── */
     .panel {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 20px;
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      padding: 24px;
+      box-shadow: var(--shadow-card);
+      padding: 26px;
       display: flex;
       flex-direction: column;
     }
 
     .panel-title {
-      font-size: 18px;
-      font-weight: 700;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
       margin-bottom: 20px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      padding-bottom: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
-    /* Link Creator Form */
-    .form-group {
-      margin-bottom: 16px;
-    }
+    /* ── Form ── */
+    .form-group { margin-bottom: 16px; }
 
     .form-label {
       display: block;
-      font-size: 13px;
-      font-weight: 500;
+      font-size: 12px;
+      font-weight: 700;
       color: var(--text-muted);
       margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
 
     .form-control {
       width: 100%;
-      background: var(--input-bg);
-      border: 1px solid var(--input-border);
+      background: var(--bg);
+      border: 1.5px solid var(--border);
       outline: none;
       padding: 10px 14px;
-      border-radius: 8px;
+      border-radius: 10px;
       color: var(--text-main);
       font-size: 14px;
-      transition: all 0.3s ease;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      transition: all 0.25s ease;
     }
+
+    .form-control::placeholder { color: #94a3b8; }
 
     .form-control:focus {
       border-color: var(--primary);
-      box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+      box-shadow: 0 0 0 3px rgba(21, 124, 241, 0.10);
+      background: #fff;
+    }
+
+    select.form-control {
+      cursor: pointer;
     }
 
     .btn-submit {
-      background: var(--primary);
+      width: 100%;
+      background: linear-gradient(135deg, var(--primary) 0%, #2563eb 100%);
       color: #fff;
       border: none;
       padding: 12px;
-      border-radius: 8px;
+      border-radius: 999px;
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
+      font-family: 'Be Vietnam Pro', sans-serif;
       cursor: pointer;
-      transition: all 0.3s ease;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 14px rgba(21,124,241,0.25);
       display: flex;
       justify-content: center;
       align-items: center;
@@ -313,34 +336,39 @@
     }
 
     .btn-submit:hover {
-      background: var(--primary-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(21,124,241,0.35);
     }
 
-    /* Links List View */
+    .btn-submit:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    /* ── Links List ── */
     .links-list {
-      margin-top: 25px;
+      margin-top: 6px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      max-height: 380px;
+      gap: 10px;
+      max-height: 360px;
       overflow-y: auto;
       padding-right: 4px;
     }
 
     .link-item {
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid rgba(255, 255, 255, 0.05);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px;
+      padding: 14px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      transition: all 0.3s ease;
+      transition: all 0.2s ease;
     }
 
     .link-item:hover {
-      background: rgba(255, 255, 255, 0.04);
-      border-color: rgba(255, 255, 255, 0.1);
+      border-color: var(--primary-mid);
+      background: var(--primary-light);
     }
 
     .link-details {
@@ -352,7 +380,7 @@
 
     .link-code-tag {
       font-weight: 700;
-      color: #fff;
+      color: var(--primary);
       font-size: 14px;
       display: flex;
       align-items: center;
@@ -368,56 +396,51 @@
       cursor: pointer;
     }
 
-    .link-actual-url:hover {
-      color: var(--primary);
-    }
+    .link-actual-url:hover { color: var(--primary); }
 
     .link-stats {
       font-size: 11px;
       display: flex;
       gap: 12px;
       color: var(--text-muted);
-      margin-top: 2px;
+      margin-top: 3px;
     }
 
-    .link-stats span strong {
-      color: #fff;
-    }
+    .link-stats span strong { color: var(--text-main); }
 
-    .link-actions {
-      display: flex;
-      gap: 8px;
-    }
+    .link-actions { display: flex; gap: 6px; }
 
     .btn-icon {
       background: transparent;
-      border: none;
-      width: 32px;
-      height: 32px;
-      border-radius: 6px;
+      border: 1px solid var(--border);
+      width: 32px; height: 32px;
+      border-radius: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       color: var(--text-muted);
       transition: all 0.2s ease;
-      background: rgba(255, 255, 255, 0.03);
     }
 
     .btn-icon:hover {
-      color: #fff;
-      background: rgba(255, 255, 255, 0.1);
+      color: var(--primary);
+      border-color: var(--primary-mid);
+      background: var(--primary-light);
     }
 
     .btn-icon.delete:hover {
       color: var(--danger);
-      background: rgba(239, 68, 68, 0.1);
+      border-color: rgba(239,68,68,0.2);
+      background: rgba(239,68,68,0.06);
     }
 
-    /* Submissions Table */
+    /* ── Table ── */
     .table-container {
       overflow-x: auto;
-      margin-top: 10px;
+      margin-top: 8px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
     }
 
     table {
@@ -426,70 +449,79 @@
       text-align: left;
     }
 
+    thead {
+      background: var(--surface-subtle);
+    }
+
     th {
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 11px;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.6px;
       color: var(--text-muted);
       padding: 12px 16px;
-      border-bottom: 2px solid rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
     }
 
     td {
-      padding: 14px 16px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
       font-size: 14px;
-      color: #e5e7eb;
+      color: var(--text-main);
     }
 
-    tr:hover td {
-      background: rgba(255, 255, 255, 0.01);
-    }
+    tr:last-child td { border-bottom: none; }
+
+    tr:hover td { background: var(--surface-subtle); }
 
     .status-tag {
       display: inline-flex;
       align-items: center;
-      padding: 2px 8px;
-      border-radius: 4px;
-      font-size: 12px;
-      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
     }
 
     .status-tag.yes {
       background: rgba(16, 185, 129, 0.1);
       color: var(--success);
+      border: 1px solid rgba(16,185,129,0.2);
     }
 
     .status-tag.no {
       background: rgba(245, 158, 11, 0.1);
       color: var(--warning);
+      border: 1px solid rgba(245,158,11,0.2);
     }
 
     .emp-badge {
-      background: rgba(99, 102, 241, 0.1);
+      background: var(--primary-light);
       color: var(--primary);
-      border: 1px solid rgba(99, 102, 241, 0.2);
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-weight: 600;
-      font-size: 12px;
+      border: 1px solid var(--primary-mid);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 11px;
     }
 
+    /* ── Toast ── */
     .copy-toast {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
+      bottom: 24px;
+      right: 24px;
       background: var(--success);
       color: #fff;
-      padding: 12px 24px;
-      border-radius: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
       font-size: 14px;
-      font-weight: 500;
-      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3);
       transform: translateY(100px);
       opacity: 0;
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
       z-index: 100;
     }
 
@@ -498,23 +530,20 @@
       opacity: 1;
     }
 
-    /* Scrollbars customization */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(21,124,241,0.15);
       border-radius: 3px;
     }
-
     ::-webkit-scrollbar-thumb:hover {
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(21,124,241,0.28);
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 0 16px; }
+      .dashboard-container { padding: 20px 16px; }
     }
   </style>
 </head>
@@ -524,7 +553,7 @@
   <!-- Navbar -->
   <nav>
     <div class="nav-brand">
-      <img src="/images/logo.png" alt="Tiếng Trung Huamei Logo" style="height: 38px; width: 38px; border-radius: 50%; object-fit: cover;">
+      <img src="/images/logo.png" alt="Tiếng Trung Huamei Logo" class="nav-logo-img">
       <div class="nav-title">Tiếng Trung Huamei</div>
     </div>
     <div class="nav-user">
@@ -542,18 +571,14 @@
     <!-- Admin Tabs Nav (Hidden by default, shown via JS if user is admin) -->
     <div class="tabs-nav" id="adminTabsNav" style="display: none;">
       <button class="tab-btn active" id="btnReportsTab" onclick="switchTab('reports')">
-        <svg style="width: 18px; height: 18px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-            d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z">
-          </path>
+        <svg style="width:16px;height:16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
         </svg>
-        <span>Báo cáo & Leads</span>
+        <span>Báo cáo &amp; Leads</span>
       </button>
       <button class="tab-btn" id="btnUsersTab" onclick="switchTab('users')">
-        <svg style="width: 18px; height: 18px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-            d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z">
-          </path>
+        <svg style="width:16px;height:16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
         </svg>
         <span>Quản lý nhân viên</span>
       </button>
@@ -562,22 +587,51 @@
     <!-- REPORTS TAB CONTENT -->
     <div id="reportsTabContent">
       <!-- Stats Row -->
-      <div class="stats-grid" style="margin-bottom: 30px;">
+      <div class="stats-grid" style="margin-bottom: 24px;">
         <div class="stat-card submissions">
-          <div class="stat-title">Thông tin khách hàng</div>
-          <div class="stat-value" id="statSubmissions">0</div>
+          <div class="stat-icon">
+            <svg style="width:22px;height:22px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path>
+            </svg>
+          </div>
+          <div class="stat-body">
+            <div class="stat-title">Thông tin khách hàng</div>
+            <div class="stat-value" id="statSubmissions">0</div>
+          </div>
         </div>
         <div class="stat-card views">
-          <div class="stat-title">Tổng số click (Views)</div>
-          <div class="stat-value" id="statViews">0</div>
+          <div class="stat-icon">
+            <svg style="width:22px;height:22px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+            </svg>
+          </div>
+          <div class="stat-body">
+            <div class="stat-title">Tổng số click (Views)</div>
+            <div class="stat-value" id="statViews">0</div>
+          </div>
         </div>
         <div class="stat-card downloads">
-          <div class="stat-title">Lượt ấn tải xuống</div>
-          <div class="stat-value" id="statDownloads">0</div>
+          <div class="stat-icon">
+            <svg style="width:22px;height:22px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+            </svg>
+          </div>
+          <div class="stat-body">
+            <div class="stat-title">Lượt ấn tải xuống</div>
+            <div class="stat-value" id="statDownloads">0</div>
+          </div>
         </div>
         <div class="stat-card conversion">
-          <div class="stat-title">Tỉ lệ chuyển đổi</div>
-          <div class="stat-value" id="statConversion">0%</div>
+          <div class="stat-icon">
+            <svg style="width:22px;height:22px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+            </svg>
+          </div>
+          <div class="stat-body">
+            <div class="stat-title">Tỉ lệ chuyển đổi</div>
+            <div class="stat-value" id="statConversion">0%</div>
+          </div>
         </div>
       </div>
 
@@ -590,8 +644,7 @@
           <form id="createLinkForm" onsubmit="createLink(event)">
             <div class="form-group">
               <label class="form-label" for="linkCode">Mã Link</label>
-              <input class="form-control" type="text" id="linkCode" placeholder="Ví dụ: 232323 hoặc 100cau" required
-                pattern="^[a-zA-Z0-9-_]+$">
+              <input class="form-control" type="text" id="linkCode" placeholder="Ví dụ: 232323 hoặc 100cau" required pattern="^[a-zA-Z0-9-_]+$">
             </div>
             <div class="form-group">
               <label class="form-label" for="driveUrl">Link Google Drive</label>
@@ -599,11 +652,15 @@
                 value="https://drive.google.com/drive/u/1/folders/1p2TfhfZ4boM_0D2H-3vvGEgEOsigxVku"
                 placeholder="https://drive.google.com/..." required>
             </div>
-            <button type="submit" class="btn-submit">Tạo Đường Dẫn</button>
+            <button type="submit" class="btn-submit">
+              <svg style="width:15px;height:15px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path>
+              </svg>
+              Tạo Đường Dẫn
+            </button>
           </form>
 
-          <div class="panel-title" style="margin-top: 35px; margin-bottom: 15px;">Đường Dẫn Của Bạn</div>
-
+          <div class="panel-title" style="margin-top: 28px; margin-bottom: 12px;">Đường Dẫn Của Bạn</div>
           <div class="links-list" id="linksList">
             <!-- Dynamically inserted -->
           </div>
@@ -612,7 +669,6 @@
         <!-- Right Panel: Leads Database -->
         <div class="panel">
           <div class="panel-title">Dữ Liệu Nhận Quà Tặng (Leads)</div>
-
           <div class="table-container">
             <table>
               <thead>
@@ -627,7 +683,7 @@
               </thead>
               <tbody id="submissionsTableBody">
                 <tr>
-                  <td colspan="6" style="text-align: center; color: var(--text-muted);">Đang tải dữ liệu...</td>
+                  <td colspan="6" style="text-align: center; color: var(--text-muted); padding: 32px;">Đang tải dữ liệu...</td>
                 </tr>
               </tbody>
             </table>
@@ -649,8 +705,7 @@
             </div>
             <div class="form-group">
               <label class="form-label" for="empCode">Mã nhân viên</label>
-              <input class="form-control" type="text" id="empCode" placeholder="Ví dụ: n002" required
-                pattern="^[a-zA-Z0-9]+$">
+              <input class="form-control" type="text" id="empCode" placeholder="Ví dụ: n002" required pattern="^[a-zA-Z0-9]+$">
             </div>
             <div class="form-group">
               <label class="form-label" for="empPassword">Mật khẩu ban đầu</label>
@@ -658,13 +713,17 @@
             </div>
             <div class="form-group">
               <label class="form-label" for="empRole">Quyền hạn</label>
-              <select class="form-control" id="empRole"
-                style="background-color: var(--input-bg); border: 1px solid var(--input-border); color: #fff;">
+              <select class="form-control" id="empRole">
                 <option value="employee">Nhân viên (Employee)</option>
                 <option value="admin">Quản trị viên (Admin)</option>
               </select>
             </div>
-            <button type="submit" class="btn-submit">Khởi tạo tài khoản</button>
+            <button type="submit" class="btn-submit">
+              <svg style="width:15px;height:15px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path>
+              </svg>
+              Khởi tạo tài khoản
+            </button>
           </form>
         </div>
 
@@ -724,7 +783,6 @@
         const res = await fetch('/api/users');
         if (res.ok) {
           isAdminUser = true;
-          // Show tabs navigation
           document.getElementById('adminTabsNav').style.display = 'flex';
           await loadUsersList();
         } else {
@@ -740,7 +798,6 @@
     function switchTab(tabName) {
       const reportsTab = document.getElementById('reportsTabContent');
       const usersTab = document.getElementById('usersTabContent');
-
       const btnReports = document.getElementById('btnReportsTab');
       const btnUsers = document.getElementById('btnUsersTab');
 
@@ -789,7 +846,7 @@
 
         const container = document.getElementById('linksList');
         if (links.length === 0) {
-          container.innerHTML = '<div style="text-align: center; padding: 20px; color: var(--text-muted); font-size: 13px;">Bạn chưa tạo link tracking nào.</div>';
+          container.innerHTML = '<div style="text-align:center;padding:24px;color:var(--text-muted);font-size:13px;">Bạn chưa tạo link tracking nào.</div>';
           return;
         }
 
@@ -801,6 +858,9 @@
             <div class="link-item">
               <div class="link-details">
                 <div class="link-code-tag">
+                  <svg style="width:13px;height:13px;flex-shrink:0;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path>
+                  </svg>
                   <span>${link.linkCode}</span>
                 </div>
                 <div class="link-actual-url" onclick="copyText('${absoluteUrl}')" title="Click để copy link tracking">
@@ -813,12 +873,12 @@
               </div>
               <div class="link-actions">
                 <button class="btn-icon" onclick="copyText('${absoluteUrl}')" title="Copy Link Form">
-                  <svg style="width: 16px; height: 16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg style="width:15px;height:15px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path>
                   </svg>
                 </button>
                 <button class="btn-icon delete" onclick="deleteLink(${link.id})" title="Xóa Link">
-                  <svg style="width: 16px; height: 16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg style="width:15px;height:15px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
                   </svg>
                 </button>
@@ -843,16 +903,13 @@
         const tbody = document.getElementById('submissionsTableBody');
 
         if (!response.success || response.data.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: var(--text-muted);">Chưa có lượt đăng ký nào.</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:32px;">Chưa có lượt đăng ký nào.</td></tr>';
           return;
         }
 
         tbody.innerHTML = response.data.map(sub => {
           const date = new Date(sub.createdAt).toLocaleDateString('vi-VN', {
-            hour: '2-digit',
-            minute: '2-digit',
-            day: '2-digit',
-            month: '2-digit'
+            hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit'
           });
 
           if (sub.employeeCode && !currentEmployeeCode) {
@@ -872,14 +929,14 @@
               </td>
               <td><span class="emp-badge">${sub.employeeName}</span></td>
               <td>
-                <div style="font-size: 12px; margin-bottom: 2px;">
-                  <a href="${sub.trackingUrl}" target="_blank" style="color: var(--primary); text-decoration: none;">/${sub.employeeCode}/${sub.linkCode}</a>
+                <div style="font-size:12px;margin-bottom:2px;">
+                  <a href="${sub.trackingUrl}" target="_blank" style="color:var(--primary);text-decoration:none;font-weight:600;">/${sub.employeeCode}/${sub.linkCode}</a>
                 </div>
-                <div style="font-size: 11px; color: var(--text-muted); max-width: 150px; text-overflow: ellipsis; white-space: nowrap; overflow: hidden;" title="${sub.driveUrl}">
-                  <a href="${sub.driveUrl}" target="_blank" style="color: var(--text-muted); text-decoration: none;">Drive link ↗</a>
+                <div style="font-size:11px;color:var(--text-muted);max-width:150px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;" title="${sub.driveUrl}">
+                  <a href="${sub.driveUrl}" target="_blank" style="color:var(--text-muted);text-decoration:none;">Drive link ↗</a>
                 </div>
               </td>
-              <td style="font-size: 12px; color: var(--text-muted);">${date}</td>
+              <td style="font-size:12px;color:var(--text-muted);">${date}</td>
             </tr>
           `;
         }).join('');
@@ -897,19 +954,16 @@
 
         const tbody = document.getElementById('usersTableBody');
         if (users.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: var(--text-muted);">Không có nhân viên nào.</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:32px;">Không có nhân viên nào.</td></tr>';
           return;
         }
 
         tbody.innerHTML = users.map(user => {
           const date = new Date(user.createdAt).toLocaleDateString('vi-VN', {
-            day: '2-digit',
-            month: '2-digit',
-            year: 'numeric'
+            day: '2-digit', month: '2-digit', year: 'numeric'
           });
 
-          // Disable delete button for the primary admin
-          const deleteBtnDisabled = user.employeeCode === 'n001' ? 'disabled style="opacity: 0.3; cursor: not-allowed;"' : '';
+          const deleteBtnDisabled = user.employeeCode === 'n001' ? 'disabled style="opacity:0.3;cursor:not-allowed;"' : '';
 
           return `
             <tr>
@@ -920,10 +974,10 @@
                   ${user.role === 'admin' ? 'Admin' : 'Nhân viên'}
                 </span>
               </td>
-              <td>${date}</td>
+              <td style="color:var(--text-muted);font-size:13px;">${date}</td>
               <td>
                 <button class="btn-icon delete" onclick="deleteUser(${user.id})" ${deleteBtnDisabled} title="Xóa nhân viên">
-                  <svg style="width: 16px; height: 16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg style="width:15px;height:15px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
                   </svg>
                 </button>
@@ -932,7 +986,6 @@
           `;
         }).join('');
 
-        // Also, update logged in user profile display details if the current logged-in employee code matches
         const self = users.find(u => u.employeeCode === currentEmployeeCode);
         if (self) {
           document.getElementById('profileName').innerText = self.fullName;
@@ -953,9 +1006,7 @@
       try {
         const res = await fetch('/api/users', {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
+          headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ fullName, employeeCode, passwordPlain, role })
         });
 
@@ -976,9 +1027,7 @@
       if (!confirm('Bạn có chắc chắn muốn xóa nhân viên này? Tất cả các đường link tracking của nhân viên này cũng sẽ bị xóa.')) return;
 
       try {
-        const res = await fetch(`/api/users/${id}`, {
-          method: 'DELETE'
-        });
+        const res = await fetch(`/api/users/${id}`, { method: 'DELETE' });
 
         if (res.ok || res.status === 204) {
           showToast('Đã xóa nhân viên thành công!');
@@ -1001,9 +1050,7 @@
       try {
         const res = await fetch('/api/links', {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
+          headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ linkCode, driveUrl })
         });
 
@@ -1024,9 +1071,7 @@
       if (!confirm('Bạn có chắc chắn muốn xóa link tracking này? Tất cả dữ liệu leads liên quan sẽ bị xóa.')) return;
 
       try {
-        const res = await fetch(`/api/links/${id}`, {
-          method: 'DELETE'
-        });
+        const res = await fetch(`/api/links/${id}`, { method: 'DELETE' });
 
         if (res.status === 204 || res.ok) {
           showToast('Đã xóa link tracking thành công!');
@@ -1049,17 +1094,13 @@
       const toast = document.getElementById('copyToast');
       toast.innerText = message;
       toast.classList.add('show');
-      setTimeout(() => {
-        toast.classList.remove('show');
-      }, 2000);
+      setTimeout(() => { toast.classList.remove('show'); }, 2500);
     }
 
     async function logout() {
       try {
         const res = await fetch('/api/auth/logout', { method: 'POST' });
-        if (res.ok) {
-          window.location.href = '/login';
-        }
+        if (res.ok) { window.location.href = '/login'; }
       } catch (err) {
         alert('Lỗi đăng xuất');
       }
